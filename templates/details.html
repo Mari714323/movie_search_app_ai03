@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }} - 映画情報</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="backdrop" style="background-image: url(https://image.tmdb.org/t/p/w1280{{ movie.backdrop_path }});"></div>
+    <div class="container details-container">
+        <nav class="main-nav">
+            <a href="{{ url_for('index') }}">映画検索</a>
+            <a href="{{ url_for('favorites') }}">お気に入り</a>
+        </nav>
+        <a href="{{ url_for('index') }}" class="back-link">← 検索ページに戻る</a>
+        <div class="details-content">
+            <div class="details-poster">
+                <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }}">
+            </div>
+            <div class="details-info">
+                <h1>{{ movie.title }}</h1>
+                <p class="tagline">{{ movie.tagline }}</p>
+                <div class="genres">
+                    {% for genre in movie.genres %}
+                        <span class="genre-tag">{{ genre.name }}</span>
+                    {% endfor %}
+                </div>
+                <h2>概要</h2>
+                <p>{{ movie.overview }}</p>
+                <div class="meta-info">
+                    <p><strong>公開日:</strong> {{ movie.release_date }}</p>
+                    <p><strong>評価:</strong> ★ {{ '%.1f'|format(movie.vote_average) }}</p>
+                    <p><strong>上映時間:</strong> {{ movie.runtime }}分</p>
+                </div>
+
+                <form action="{{ url_for('add_favorite') }}" method="post" class="favorite-form">
+                    <input type="hidden" name="tmdb_id" value="{{ movie.id }}">
+                    <input type="hidden" name="title" value="{{ movie.title }}">
+                    <input type="hidden" name="poster_path" value="{{ movie.poster_path }}">
+                    <button type="submit" class="favorite-btn">💖 お気に入りに追加</button>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お気に入り映画</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <a href="{{ url_for('index') }}">映画検索</a>
+            <a href="{{ url_for('favorites') }}" class="active">お気に入り</a>
+        </nav>
+        <h1>お気に入り</h1>
+
+        <div class="movie-grid">
+            {% for movie in movies %}
+                <a href="{{ url_for('movie_details', movie_id=movie.tmdb_id) }}" class="movie-card-link">
+                    <div class="movie-card">
+                        <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }}">
+                        <div class="movie-info">
+                            <h3>{{ movie.title }}</h3>
+                            <form action="{{ url_for('remove_favorite', favorite_id=movie.id) }}" method="post">
+                                <button type="submit" class="remove-btn">削除</button>
+                            </form>
+                        </div>
+                    </div>
+                </a>
+                {% else %}
+                <p>お気に入りに登録された映画はありません。</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
